@@ -5,18 +5,18 @@ LDFLAGS = -Lbuild/glfw_build/src -lglfw3 -lX11 -lXrandr -lXi -lGL -lpthread -ldl
 SRC = src/main.cpp
 OBJ = $(SRC:.cpp=.o)
 RM = rm -f
-BIN = scop
+NAME = scop
 
 all: $(BIN)
 
-$(BIN): $(OBJ)
+$(NAME): $(OBJ)
 	$(CXX) -o $@ $^ $(LDFLAGS)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	${RM} $(OBJ) $(BIN)
+	${RM} $(OBJ) $(NAME)
 
 fclean: clean
 	${RM} ${NAME}
