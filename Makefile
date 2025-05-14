@@ -1,24 +1,26 @@
-CXX = g++
-CXXFLAGS = -std=c++20 -Iglfw/include -I includes
-LDFLAGS = -Lbuild/glfw_build/src -lglfw3 -lX11 -lXrandr -lXi -lGL -lpthread -ldl
-
-SRC = src/main.cpp
-OBJ = $(SRC:.cpp=.o)
+SRCS = main.cpp
+OBJS = $(SRCS:.cpp=.o)
+CXX = c++
 RM = rm -f
+
+CXXFLAGS = -Wall -Wextra -Werror -I./glfw/include
+LDFLAGS = -L./glfw/build/src -lglfw3 -lGL -lX11 -lpthread -lXrandr -lXi -ldl
+
 NAME = scop
 
-all: $(BIN)
+all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CXX) -o $@ $^ $(LDFLAGS)
+$(NAME): $(OBJS)
+	$(CXX) $(CXXFLAGS) $^ $(LDFLAGS) -o $@
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	${RM} $(OBJ) $(NAME)
+	$(RM) $(OBJS)
 
 fclean: clean
-	${RM} ${NAME}
+	$(RM) $(NAME)
 
 re: fclean all
+
