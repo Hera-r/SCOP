@@ -1,6 +1,8 @@
 # Word Note
 Whenever = A Chaque fois
 throughout = Ensemble de/ Tout au long
+bind = lier / relier
+
 
 # for exec build_glfw.sh
 chmod +x build_glfw.sh
