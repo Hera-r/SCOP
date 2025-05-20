@@ -31,3 +31,25 @@ ex:
  #include <GLFW/glfw3.h>
 
 # OpenGL
+-L a valeur du coordonne dans openGL varie toujours entre -1.0 et 1.0
+
+Apres avoir fait les data des vertexes, il faut creer une memoire sur la GPU pour stocker les data du vertexe.
+Et pour gerer cette memoire on utilise le "vertex buffer objects (VBO) qui est capable de stocker un grand
+nombre de vertexes dans la memoiredu GPU.
+Une fois que les data sont dans la memoire du GPU, le shader peut avoir acces instantanement aux vertexes, qui fera que ca soit
+extremement rapide.
+Le type de buffer object de vertex est GL_ARRAY_BUFFER.
+OpenGL permet de relier plusieurs buffers en une seule fois tant qu'ils ont different type de buffer.
+pour bind buffer glBindBuffer(GL_ARRAY_BUFFER, VBO);
+Une fois qu'on a fait relier le GL_ARRAY_BUFFER, maintenant on peut copier les data vertexes dans notre buffer memory
+en utilisant la fonction glBufferData().
+
+Maintenant il faut creer le Shader, pour le faire il y a le code core de shader, une fois que c'est, on stock le code de shader dans
+un "const char" 
+pour creer le  shader object dans openGL il faut utiliser la fonction glCreateShader(GL_VERTEX_SHADER) et lui passer le type GL_VERTEX_SHADER;
+la prochaine etape c'est d'attacher le shader source code sur le shader object.
+[faire la meme chose pour Shader FRAGEMENT mais avec le type GL_FRAGMENT_SHADER]
+
+# Shader program
+Shader program va lier les versions de shader en combiner.
+ (la suite sur Hello Triangle -> glLinkProgram) 
