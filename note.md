@@ -52,4 +52,20 @@ la prochaine etape c'est d'attacher le shader source code sur le shader object.
 
 # Shader program
 Shader program va lier les versions de shader en combiner.
- (la suite sur Hello Triangle -> glLinkProgram) 
+ (la suite sur Hello Triangle -> glLinkProgram)
+
+
+Le shema:
+le VBO(Vertex Buffer Object) stocker la data brut float[] dans la memoire du GPU
+La VAO(Vertex Array Object) enregistre les regles de lecture du VBO.
+ * Schéma complet
+ [ float[] ] → copie → [ VBO GPU ]
+                            ⬇️
+                    [ VAO : "lis 3 floats" ]
+                            ⬇️
+                    [ Vertex Shader ]
+                            ⬇️
+                    [ Fragment Shader ]
+                            ⬇️
+                    [ Écran : Triangle ]
+
