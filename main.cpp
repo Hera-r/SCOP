@@ -2,6 +2,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "shader.hpp"
+#include <cmath>
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow *window);
@@ -31,8 +32,7 @@ int	main()
 	glViewport(0, 0, 800, 600);
 	
 	glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-	
-	
+		
 	static const GLfloat vertices[] = {
 		-0.5f, -0.5f, 0.0f,
 		0.5f, -0.5f, 0.0f, 
@@ -63,6 +63,11 @@ int	main()
 		// *********** Rendering Here ***************
 		
 		glUseProgram(programID);
+
+		float timeValue = glfwGetTime();
+		float greenValue = sin(timeValue)/ 2.0f + 0.5f;
+		int vertexColorLocation = glGetUniformLocation(programID, "ourColor");
+		glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
 
 		glBindVertexArray(VAO);
 		glDrawArrays(GL_TRIANGLES, 0, 3);
