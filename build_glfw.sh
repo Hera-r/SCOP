@@ -1,11 +1,10 @@
 #!/bin/bash
+set -e
 
-git clone https://github.com/glfw/glfw.git
-cd glfw || exit 1
+if [ ! -d glfw ]; then
+	git clone --depth 1 --branch 3.4 https://github.com/glfw/glfw.git
+fi
+cd glfw
 
-rm -rf build
-
-cmake -S . -B build -DGLFW_BUILD_WAYLAND=OFF -DGLFW_BUILD_X11=ON
-
+cmake -S . -B build -DGLFW_BUILD_WAYLAND=OFF -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF
 cmake --build build
-
