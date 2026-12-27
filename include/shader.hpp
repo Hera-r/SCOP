@@ -1,11 +1,3 @@
-/**
- * @file shader.hpp
- * @brief Chargement, compilation et liaison des shaders OpenGL.
- *
- * Un contexte OpenGL doit être actif et glad initialisé avant
- * d'appeler ces fonctions. Les erreurs sont affichées sur std::cerr.
- */
-
 #ifndef SHADER_HPP
 #define SHADER_HPP
 
@@ -16,12 +8,9 @@
 #include <vector>
 #include <glad/glad.h>
 
-/**
- * @brief Lit un fichier shader et le compile.
- * @param file_path chemin du fichier source GLSL
- * @param type      GL_VERTEX_SHADER ou GL_FRAGMENT_SHADER
- * @return l'identifiant du shader, ou 0 en cas d'erreur
- */
+// These functions need an active OpenGL context and glad initialized.
+
+// Returns the shader ID, or 0 on error.
 inline GLuint CompileShader(const char* file_path, GLenum type)
 {
 	std::ifstream ShaderStream(file_path);
@@ -54,12 +43,7 @@ inline GLuint CompileShader(const char* file_path, GLenum type)
 	return ShaderID;
 }
 
-/**
- * @brief Compile les deux shaders et les lie en un programme.
- * @param vertex_file_path   chemin du vertex shader
- * @param fragment_file_path chemin du fragment shader
- * @return l'identifiant du programme, ou 0 en cas d'erreur
- */
+// Returns the program ID, or 0 on error.
 inline GLuint LoadShaders(const char* vertex_file_path, const char* fragment_file_path)
 {
 	GLuint VertexShaderID = CompileShader(vertex_file_path, GL_VERTEX_SHADER);

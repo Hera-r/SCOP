@@ -64,13 +64,12 @@ int	main()
 
 	glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
-	// boîte + normalisation
 	float minB[3], maxB[3];
 	computeBounds(vertices, minB, maxB);
 	float maxExtent = std::max({maxB[0] - minB[0],
 								maxB[1] - minB[1],
 								maxB[2] - minB[2]});
-	float scale = 2.0f / maxExtent;	// tient dans [-1;1]
+	float scale = 2.0f / maxExtent;	// fits in [-1;1]
 	float center[3] = {(minB[0] + maxB[0]) * 0.5f,
 						(minB[1] + maxB[1]) * 0.5f,
 						(minB[2] + maxB[2]) * 0.5f};
@@ -104,7 +103,6 @@ int	main()
 	GLint modelLoc = glGetUniformLocation(programID, "model");
 	GLint colorLoc = glGetUniformLocation(programID, "ourColor");
 
-	// matrices fixes : proj + view
 	GLfloat proj[16], view[16];
 	int w, h;
 	glfwGetFramebufferSize(window, &w, &h);
@@ -116,7 +114,7 @@ int	main()
 	glUniformMatrix4fv(glGetUniformLocation(programID, "proj"), 1, GL_FALSE, proj);
 	glUniformMatrix4fv(glGetUniformLocation(programID, "view"), 1, GL_FALSE, view);
 
-	// centrage + mise à l'échelle : ne change pas pendant la boucle
+	// centering + scaling: constant during the loop
 	GLfloat S[16], C[16], SC[16];
 	createScaleMatrix(S, scale);
 	createTranslationMatrix(C, -center[0], -center[1], -center[2]);
@@ -137,13 +135,12 @@ int	main()
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		// model = T * R * S * C
-		createRotationYMatrix(R, currentTime * 90.0f);	// 90°/s
+		createRotationYMatrix(R, currentTime * 90.0f);	// 90 degrees per second
 		createTranslationMatrix(T, vector3f[0], vector3f[1], vector3f[2]);
 		multiplyMatrix4(R, SC, RSC);
 		multiplyMatrix4(T, RSC, model);
 		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, model);
 
-		// couleur pulsante
 		float greenValue = std::sin(currentTime) * 0.5f + 0.5f;
 		glUniform4f(colorLoc, 0.0f, greenValue, 0.0f, 1.0f);
 
@@ -212,7 +209,7 @@ bool loadObjFile(const std::string& filename,
 			while (iss >> tok)
 				face.push_back(std::stoi(tok.substr(0, tok.find('/'))) - 1);
 
-			// triangulation en éventail
+			// fan triangulation
 			for (size_t i = 1; i + 1 < face.size(); ++i)
 				indices.insert(indices.end(), {face[0], face[i], face[i + 1]});
 		}
@@ -239,7 +236,7 @@ void computeBounds(const std::vector<GLfloat>& v, float minV[3], float maxV[3])
 	}
 }
 
-// Les matrices sont en column-major (comme OpenGL) : m[col * 4 + row]
+// Matrices are column-major (like OpenGL): m[col * 4 + row]
 
 void setIdentity(GLfloat m[16])
 {
@@ -309,19 +306,19 @@ void createLookAtMatrix(GLfloat m[16],
 						float cenX, float cenY, float cenZ,
 						float upX, float upY, float upZ)
 {
-	// f = direction de la caméra, normalisée
+	// f = normalized camera direction
 	float fx = cenX - eyeX, fy = cenY - eyeY, fz = cenZ - eyeZ;
 	float rl = 1.0f / std::sqrt(fx * fx + fy * fy + fz * fz);
 	fx *= rl; fy *= rl; fz *= rl;
 
-	// s = f × up, normalisé
+	// s = normalized f x up
 	float sx = fy * upZ - fz * upY;
 	float sy = fz * upX - fx * upZ;
 	float sz = fx * upY - fy * upX;
 	rl = 1.0f / std::sqrt(sx * sx + sy * sy + sz * sz);
 	sx *= rl; sy *= rl; sz *= rl;
 
-	// u = s × f
+	// u = s x f
 	float ux = sy * fz - sz * fy;
 	float uy = sz * fx - sx * fz;
 	float uz = sx * fy - sy * fx;
@@ -331,7 +328,6 @@ void createLookAtMatrix(GLfloat m[16],
 	m[1] = ux;	m[5] = uy;	m[9] = uz;
 	m[2] = -fx;	m[6] = -fy;	m[10] = -fz;
 
-	// translation
 	m[12] = -(sx * eyeX + sy * eyeY + sz * eyeZ);
 	m[13] = -(ux * eyeX + uy * eyeY + uz * eyeZ);
 	m[14] = fx * eyeX + fy * eyeY + fz * eyeZ;
